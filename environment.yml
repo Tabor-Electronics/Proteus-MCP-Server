@@ -1,0 +1,13 @@
+# conda env create -f environment.yml
+name: proteus-mcp
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pip
+  - pip:
+      - "mcp>=1.2"
+      - pyvisa          # optional: only needed for the 'visa' backend
+      - pytest
+      - -e .            # installs this folder as the proteus_mcp package
