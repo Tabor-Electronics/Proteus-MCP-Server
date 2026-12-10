@@ -4,13 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proteus-mcp"
-version = "0.1.0"
-description = "MCP server for the Tabor Electronics Proteus AWG"
+version = "0.2.0"
+description = "MCP server for the Tabor Electronics Proteus AWG / AWT, on proteus-driver"
 requires-python = ">=3.10"
-dependencies = ["mcp>=1.2", "numpy"]
+# proteus-driver: install it first from its repo (pip install -e ../proteus-driver[lan])
+dependencies = ["mcp>=1.2", "numpy", "proteus-driver>=0.1.1,<0.2"]
+
+[project.optional-dependencies]
+lan = ["proteus-driver[lan]"]
+dll = ["proteus-driver[dll]"]
+dev = ["pytest", "ruff"]
 
 [project.scripts]
 proteus-mcp = "proteus_mcp.server:main"
 
 [tool.setuptools]
 packages = ["proteus_mcp"]
+
+[tool.ruff]
+line-length = 100

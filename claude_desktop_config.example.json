@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "tabor-proteus": {
-      "command": "C:\\Users\\Mark\\anaconda3\\envs\\proteus-mcp\\python.exe",
+      "command": "C:\\Users\\marka\\anaconda3\\envs\\proteus-mcp\\python.exe",
       "args": ["-m", "proteus_mcp.server"],
       "env": {
         "PROTEUS_BACKEND": "socket",

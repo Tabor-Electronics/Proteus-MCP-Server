@@ -1,4 +1,6 @@
 # conda env create -f environment.yml
+# Clone proteus-driver next to this folder first:
+#   git clone https://github.com/Tabor-Electronics/proteus-driver.git ../proteus-driver
 name: proteus-mcp
 channels:
   - conda-forge
@@ -8,6 +10,5 @@ dependencies:
   - pip
   - pip:
       - "mcp>=1.2"
-      - pyvisa          # optional: only needed for the 'visa' backend
-      - pytest
-      - -e .            # installs this folder as the proteus_mcp package
+      - -e ../proteus-driver[lan]   # the shared Proteus driver (add ,dll for PXIe)
+      - -e .[dev]                   # this folder as the proteus_mcp package
